@@ -3,78 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<title>OEG Games — Overengineered Games</title>
+<meta name="theme-color" content="#171714">
+<title>OEG Games</title>
+<meta name="description" content="Games and projects from Overengineered Games.">
 <style>
-:root{color-scheme:dark;--bg:#080b14;--panel:#111827;--panel2:#151f31;--line:#26344b;--muted:#9aa9bf;--text:#edf4ff;--cyan:#64d8ff;--violet:#9b8cff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#18304c 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#241b48 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
-header{padding:25px 0;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#65dfff,#7667ff);color:#06101c;font-size:20px;box-shadow:0 0 28px #55caff35}
-nav{display:flex;gap:20px;color:var(--muted);font-size:13px}nav a{text-decoration:none}nav a:hover{color:var(--cyan)}
-.hero{padding:76px 0 54px;text-align:center}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,72px);line-height:.98;letter-spacing:-3px;margin:18px 0 16px}.hero h1 span{background:linear-gradient(90deg,#70e0ff,#a99aff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:620px;margin:auto;color:var(--muted);font-size:16px;line-height:1.7}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 0 18px}.section-head h2{margin:0;font-size:22px}.section-head small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:64px}
-.game{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#172338eF,#0e1523f5);padding:24px;min-height:250px;display:flex;flex-direction:column;box-shadow:0 14px 42px #0003}
-.game:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-85px;top:-100px;background:var(--glow,#3c9fca);filter:blur(75px);opacity:.2;pointer-events:none}
-.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}.iconbox{width:48px;height:48px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff18;display:grid;place-items:center;font-size:24px}
-.status{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#a9bdd6;border:1px solid #ffffff20;padding:7px 9px;border-radius:30px}
-h3{font-size:25px;letter-spacing:.5px;margin:20px 0 8px;position:relative}.desc{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 20px;max-width:490px;position:relative}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;position:relative}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:.4px;padding:11px 14px;border-radius:10px;border:1px solid #ffffff20;background:#ffffff08;transition:.18s}.btn.primary{background:linear-gradient(100deg,#5dd8f5,#8d8aff);border:0;color:#07111d}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.disabled{opacity:.42;pointer-events:none}
-.wide{grid-column:1/-1;min-height:auto;padding:20px 24px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px}.wide h3{margin:0 0 5px}.wide .desc{margin:0}.wide .actions{margin:0;flex-shrink:0}
-footer{border-top:1px solid #ffffff12;padding:25px 0 36px;color:#718198;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:680px){header{align-items:flex-start}nav{gap:11px;font-size:11px;flex-wrap:wrap;justify-content:flex-end}.hero{padding:55px 0 38px}.grid{grid-template-columns:1fr}.wide{grid-column:auto;display:block}.wide .actions{margin-top:16px}.game{min-height:230px}.hero h1{letter-spacing:-2px}}
+:root{--bg:#f1efe8;--paper:#faf9f5;--ink:#20211e;--muted:#77776f;--line:#d8d5ca;--accent:#c84b35;--dark:#171714}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}
+.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.7px;text-decoration:none}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:25px;font-size:12px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.intro{padding:78px 0 62px;max-width:730px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(43px,8vw,82px);line-height:.98;letter-spacing:-5px;margin:17px 0 20px;font-weight:800}
+.intro p{max-width:550px;color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:20px}
+.section-title h2{font-size:19px;margin:0;letter-spacing:-.4px}
+.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:70px}
+.game{background:var(--paper);border:1px solid var(--line);padding:23px;min-height:255px;display:flex;flex-direction:column}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.number{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1px}
+.status{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+h3{font-size:25px;letter-spacing:-1px;margin:30px 0 9px}
+.desc{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 24px;max-width:440px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-block;text-decoration:none;font-size:11px;font-weight:700;padding:11px 13px;border:1px solid var(--line);transition:background .15s,color .15s,border-color .15s}
+.btn:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.primary:hover{background:#a83b29;border-color:#a83b29}
+.btn.disabled{color:#aaa79e;background:transparent;cursor:default}
+.wide{grid-column:1/-1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 23px}
+.wide h3{font-size:20px;margin:8px 0 4px}
+.wide .desc{margin:0}
+.wide .actions{flex-shrink:0;margin:0}
+.note{padding:0 0 55px;color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+@media(max-width:650px){
+ .wrap{width:min(100% - 28px,1060px)}
+ header{height:auto;min-height:72px;gap:14px}
+ nav{gap:12px;font-size:10px}
+ .intro{padding:58px 0 48px}
+ h1{letter-spacing:-3px}
+ .grid{grid-template-columns:1fr;gap:11px}
+ .wide{grid-column:auto;display:block;padding:20px 23px}
+ .wide .actions{margin-top:15px}
+ .game{min-height:230px}
+ .section-title span{font-size:10px}
+}
+@media(max-width:390px){nav{gap:8px}.brand{font-size:15px}}
 </style>
 </head>
 <body>
 <header class="wrap">
-  <div class="brand"><div class="mark">O</div><span>OEG <span style="color:#7edfff">GAMES</span></span></div>
-  <nav><a href="#games">GAMES</a><a href="#coming-soon">IN DEVELOPMENT</a><a href="https://github.com/overengineeredgames-ctrl">GITHUB</a></nav>
+  <a class="brand" href="#">OEG <span>GAMES</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#games">Games</a>
+    <a href="#in-development">In development</a>
+    <a href="https://github.com/overengineeredgames-ctrl" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
 </header>
 <main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">OVERENGINEERED GAMES PRESENTS</div>
-    <h1>BUILT TO PLAY.<br><span>MADE TO EXPLORE.</span></h1>
-    <p>Welcome to OEG — a collection of independent games, experiments, and worlds built one update at a time. Pick a game and jump in.</p>
+  <section class="intro">
+    <div class="kicker">Overengineered Games</div>
+    <h1>Games we're<br>working on.</h1>
+    <p>A small collection of projects made by OEG. Some are ready to play, others are still being built. Pick one and have a look.</p>
   </section>
+
   <section id="games">
-    <div class="section-head"><h2>Available games</h2><small>Play, download, explore</small></div>
+    <div class="section-title"><h2>Play now</h2><span>Available projects</span></div>
     <div class="grid">
-      <article class="game" style="--glow:#35b9ff">
-        <div class="game-top"><div class="iconbox">✦</div><span class="status">Browser game</span></div>
+      <article class="game">
+        <div class="game-head"><span class="number">01 / SPACE</span><span class="status">Browser game</span></div>
         <h3>STARFORGE</h3>
-        <p class="desc">Build your place among the stars. Explore planetary systems, land on strange worlds, mine meteors, trade resources, and upgrade your ship.</p>
+        <p class="desc">Build your place among the stars. Explore systems, land on planets, mine meteors, trade resources and upgrade your ship.</p>
         <div class="actions">
-          <a class="btn primary" href="https://overengineeredgames-ctrl.github.io/Star-forge-/" target="_blank" rel="noopener">PLAY ONLINE ↗</a>
-          <a class="btn" href="https://github.com/overengineeredgames-ctrl/Star-forge-/releases" target="_blank" rel="noopener">DOWNLOADS / RELEASES</a>
+          <a class="btn primary" href="https://overengineeredgames-ctrl.github.io/Star-forge-/" target="_blank" rel="noopener">Play online ↗</a>
+          <a class="btn" href="https://github.com/overengineeredgames-ctrl/Star-forge-/releases" target="_blank" rel="noopener">Releases</a>
         </div>
       </article>
-      <article class="game" style="--glow:#ff9d45">
-        <div class="game-top"><div class="iconbox">🏰</div><span class="status">Android + Windows</span></div>
+      <article class="game">
+        <div class="game-head"><span class="number">02 / STRATEGY</span><span class="status">Android + Windows</span></div>
         <h3>CRIMSON CASTLE</h3>
-        <p class="desc">Build, fortify, research, and defend your stronghold. Choose your battlefield and prepare for the next attack.</p>
+        <p class="desc">Build your fort, research new equipment and defend your position. Pick a map and get ready for the next attack.</p>
         <div class="actions">
-          <a class="btn primary" href="https://overengineeredgames-ctrl.github.io/Crimson-Castle/" target="_blank" rel="noopener">PLAY ONLINE ↗</a>
-          <a class="btn" href="https://github.com/overengineeredgames-ctrl/Crimson-Castle-/releases" target="_blank" rel="noopener">ANDROID APK ↗</a>
-          <a class="btn" href="https://github.com/overengineeredgames-ctrl/Crimson-Castle-/releases" target="_blank" rel="noopener">WINDOWS ↗</a>
+          <a class="btn primary" href="https://overengineeredgames-ctrl.github.io/Crimson-Castle/" target="_blank" rel="noopener">Play online ↗</a>
+          <a class="btn" href="https://github.com/overengineeredgames-ctrl/Crimson-Castle-/releases" target="_blank" rel="noopener">Android APK</a>
+          <a class="btn" href="https://github.com/overengineeredgames-ctrl/Crimson-Castle-/releases" target="_blank" rel="noopener">Windows</a>
         </div>
-      </article>
-      <article class="game wide" style="--glow:#e65d4c">
-        <div><div class="game-top"><div class="iconbox">☣</div><span class="status">In development</span></div><h3>SCORCH</h3><p class="desc">Survive the heat, rebuild, and decide the fate of what's left of humanity.</p></div>
-        <div class="actions"><span class="btn disabled">COMING SOON</span></div>
-      </article>
-      <article class="game wide" style="--glow:#ffb64c">
-        <div><div class="game-top"><div class="iconbox">🚙</div><span class="status">In development</span></div><h3>BOOM AND ZOOM</h3><p class="desc">High-speed vehicle combat where teamwork, driving, and chaos collide.</p></div>
-        <div class="actions"><span class="btn disabled">COMING SOON</span></div>
-      </article>
-      <article class="game wide" style="--glow:#63ad79">
-        <div><div class="game-top"><div class="iconbox">🌲</div><span class="status">In development</span></div><h3>MILBERRY ROW</h3><p class="desc">Investigate the forest. Follow the evidence. Make it back to the van.</p></div>
-        <div class="actions"><span class="btn disabled">COMING SOON</span></div>
       </article>
     </div>
   </section>
-  <section id="coming-soon" style="padding-bottom:38px;color:var(--muted);font-size:12px">More worlds and releases will appear here as they become available.</section>
+
+  <section id="in-development">
+    <div class="section-title"><h2>Still in the workshop</h2><span>More projects on the way</span></div>
+    <div class="grid">
+      <article class="game wide">
+        <div><div class="game-head"><span class="number">03 / SURVIVAL</span><span class="status">In development</span></div><h3>SCORCH</h3><p class="desc">The world got hotter. The people got stranger. Try to make it through.</p></div>
+        <div class="actions"><span class="btn disabled">Not released yet</span></div>
+      </article>
+      <article class="game wide">
+        <div><div class="game-head"><span class="number">04 / VEHICLE COMBAT</span><span class="status">In development</span></div><h3>BOOM AND ZOOM</h3><p class="desc">Get behind the wheel, bring your crew and turn the road into a battlefield.</p></div>
+        <div class="actions"><span class="btn disabled">Not released yet</span></div>
+      </article>
+      <article class="game wide">
+        <div><div class="game-head"><span class="number">05 / HORROR</span><span class="status">In development</span></div><h3>MILBERRY ROW</h3><p class="desc">Something is wrong in the woods. Follow the evidence, and don't get caught out there after dark.</p></div>
+        <div class="actions"><span class="btn disabled">Not released yet</span></div>
+      </article>
+    </div>
+  </section>
+  <p class="note">This page gets updated as projects change and new builds are released.</p>
 </main>
-<footer class="wrap"><span>© 2026 OVERENGINEERED GAMES</span><span>Independent projects. Constantly evolving.</span></footer>
+<footer class="wrap"><span>© 2026 OEG Games</span><span>Made independently.</span></footer>
 </body>
 </html>
