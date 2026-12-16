@@ -306,26 +306,20 @@ html[data-theme="dark"] .status { border-color: var(--line-strong); }
   background: linear-gradient(#b7c1c5, #58656b); box-shadow: 0 2rem 0 -1.25rem #15191b;
 }
 
-/* Development band */
-.pipeline { padding-block: var(--section-y); background: var(--band); color: var(--on-band-muted); }
-.pipeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gap); }
-.pipeline-item {
-  border: 1px solid rgb(255 255 255 / .16); border-radius: var(--radius);
-  padding: 1.25rem; background: rgb(255 255 255 / .03);
+/* Purpose statement */
+.purpose {
+  font-size: clamp(1.9rem, 4.4vw, 3.2rem); line-height: 1.1; letter-spacing: -.02em;
+  max-width: 24ch; margin: 0;
 }
-html[data-theme="dark"] .pipeline-item { border-color: var(--line-strong); background: rgb(255 255 255 / .02); }
-.pipeline-item span { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-band); }
-.pipeline-item h3 { margin: .7rem 0 .4rem; }
-.pipeline-item p { font-size: .92rem; line-height: 1.65; margin: 0; }
 
-/* Callout (YouTube) */
-.callout {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1.25rem 2rem; padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--radius);
-}
-.callout h2 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin: .4rem 0 .5rem; }
-.callout p { color: var(--muted); max-width: 42ch; margin: 0; }
+/* Card art for projects without bespoke shapes */
+.visual--scorch { background: linear-gradient(140deg, #2a1109, #7d2f16); }
+.visual--road { background: linear-gradient(140deg, #14181c, #4c5a63); }
+.visual--row { background: linear-gradient(140deg, #101610, #2f4433); }
+
+/* Community links */
+.community-card h3 { margin-top: .1rem; }
+.community-card .card-tag { color: var(--accent); }
 
 /* Feedback */
 .feedback-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(1.75rem, 4vw, 3rem); align-items: start; }
@@ -413,10 +407,9 @@ html[data-theme="dark"] .pipeline-item { border-color: var(--line-strong); backg
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#studio">Studio</a>
+      <a href="#about">About</a>
       <a href="#games">Games</a>
-      <a href="#discord">Discord</a>
-      <a href="#development">Development</a>
-      <a href="#youtube">YouTube</a>
+      <a href="#community">Community</a>
       <a class="nav-cta" href="#feedback">Give feedback</a>
     </nav>
     <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
@@ -461,7 +454,7 @@ html[data-theme="dark"] .pipeline-item { border-color: var(--line-strong); backg
   <section class="section" id="studio">
     <div class="wrap about-grid">
       <div>
-        <p class="eyebrow">About OEG</p>
+        <p class="eyebrow">The studio</p>
         <h2>A studio with a player's point of view.</h2>
         <p>OEG stands for <strong>Overengineered Games</strong>. We're an independent game-making studio focused on creating games with personality, depth and room for players to make their own stories. Our projects span strategy, exploration, survival, horror and action.</p>
         <p>We believe game development shouldn't happen in a bubble. We play what we make, pay attention to what works, and take feedback seriously. The goal is not simply to ship a game — it's to keep making the experience more enjoyable.</p>
@@ -483,11 +476,17 @@ html[data-theme="dark"] .pipeline-item { border-color: var(--line-strong); backg
     </div>
   </section>
 
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 class="purpose" id="about-title">Games by players, for players.</h2>
+    </div>
+  </section>
+
   <section class="section" id="games">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">The game lineup</p>
+          <p class="eyebrow">Our games</p>
           <h2>Worlds to get lost in.</h2>
         </div>
         <p>From defending a fortress to exploring distant planets, each OEG project starts with a gameplay idea worth building around.</p>
@@ -523,20 +522,6 @@ html[data-theme="dark"] .pipeline-item { border-color: var(--line-strong); backg
             </div>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="discord">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Beyond traditional games</p>
-          <h2>Explore OEG on Discord.</h2>
-        </div>
-        <p>Join our Discord-based games and communities for roleplay, player-run systems, gaming news and discussion.</p>
-      </div>
-      <div class="cards">
         <article class="card">
           <div class="visual visual--tower" aria-hidden="true">
             <span class="shape shape-tower"></span>
@@ -567,55 +552,91 @@ html[data-theme="dark"] .pipeline-item { border-color: var(--line-strong); backg
             </div>
           </div>
         </article>
+        <article class="card">
+          <div class="visual visual--scorch" aria-hidden="true">
+            <span class="visual-label">SURVIVE THE WASTELAND</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-tag">Survival / Adventure</span><span class="status">In development / concept</span></div>
+            <h3>SCORCH</h3>
+            <p>A harsh post-apocalyptic world, scarce resources, dangerous mutations and difficult choices about how to survive.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="visual visual--road" aria-hidden="true">
+            <span class="shape shape-car"></span>
+            <span class="visual-label">DRIVE AND FIGHT</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-tag">Vehicle Action</span><span class="status">In development / concept</span></div>
+            <h3>BOOM AND ZOOM</h3>
+            <p>Team up for fast vehicle combat, with one player driving and teammates fighting from the passenger seats.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="visual visual--row" aria-hidden="true">
+            <span class="visual-label">INVESTIGATE THE WOODS</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-tag">Horror / Investigation</span><span class="status">In development / concept</span></div>
+            <h3>MILBERRY ROW</h3>
+            <p>Investigate unsettling discoveries in the woods, uncover what is out there and try to make it back alive.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="pipeline band" id="development">
+  <section class="section" id="community">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">What's being built</p>
-          <h2>More projects on the horizon.</h2>
+          <p class="eyebrow">Community</p>
+          <h2>OEG beyond the games.</h2>
         </div>
-        <p>These projects are in development or at the concept stage. Details and plans may change as development continues.</p>
+        <p>Two Discord servers, the YouTube community and the GitHub org are where OEG is active between projects.</p>
       </div>
-      <div class="pipeline-grid">
-        <article class="pipeline-item">
-          <span>Survival / Adventure</span>
-          <h3>SCORCH</h3>
-          <p>A harsh post-apocalyptic world, scarce resources, dangerous mutations and difficult choices about how to survive.</p>
+      <div class="cards">
+        <article class="card community-card">
+          <div class="card-body">
+            <div class="card-meta"><span class="card-tag">Discord</span></div>
+            <h3>life.com</h3>
+            <p>Join the life.com Discord server, where the roleplay community plays out.</p>
+            <div class="card-links">
+              <a href="https://discord.gg/5aRMFQZ2CE" target="_blank" rel="noopener">Join the Discord server ↗</a>
+            </div>
+          </div>
         </article>
-        <article class="pipeline-item">
-          <span>Vehicle Action</span>
-          <h3>BOOM AND ZOOM</h3>
-          <p>Team up for fast vehicle combat, with one player driving and teammates fighting from the passenger seats.</p>
+        <article class="card community-card">
+          <div class="card-body">
+            <div class="card-meta"><span class="card-tag">Discord</span></div>
+            <h3>The Daily Bugle</h3>
+            <p>Join The Daily Bugle, the gaming news roleplay server.</p>
+            <div class="card-links">
+              <a href="https://discord.gg/abVGYCzpJ8" target="_blank" rel="noopener">Join The Daily Bugle ↗</a>
+            </div>
+          </div>
         </article>
-        <article class="pipeline-item">
-          <span>Horror / Investigation</span>
-          <h3>MILBERRY ROW</h3>
-          <p>Investigate unsettling discoveries in the woods, uncover what is out there and try to make it back alive.</p>
+        <article class="card community-card">
+          <div class="card-body">
+            <div class="card-meta"><span class="card-tag">YouTube</span></div>
+            <h3>YouTube Community</h3>
+            <p>Follow Over Engineered Games on YouTube and keep up with what we're working on.</p>
+            <div class="card-links">
+              <a href="https://youtube.com/@overengineeredgames/community?si=bF_RWIXhjbmYu8Rb" target="_blank" rel="noopener">Visit our YouTube Community ↗</a>
+            </div>
+          </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="youtube">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">OEG on YouTube</p>
-          <h2>Follow along with OEG.</h2>
-        </div>
-        <p>Visit our YouTube Community for studio updates, announcements and the latest from our games.</p>
-      </div>
-      <div class="callout">
-        <div>
-          <p class="eyebrow">YouTube Community</p>
-          <h2>Stay connected.</h2>
-          <p>Follow Over Engineered Games on YouTube and keep up with what we're working on.</p>
-        </div>
-        <a class="btn btn-primary" href="https://youtube.com/@overengineeredgames/community?si=bF_RWIXhjbmYu8Rb" target="_blank" rel="noopener">Visit our YouTube Community ↗</a>
+        <article class="card community-card">
+          <div class="card-body">
+            <div class="card-meta"><span class="card-tag">GitHub</span></div>
+            <h3>OEG on GitHub</h3>
+            <p>Our projects, releases and source live in the Overengineered Games GitHub organisation.</p>
+            <div class="card-links">
+              <a href="https://github.com/overengineeredgames-ctrl" target="_blank" rel="noopener">Find OEG on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -692,8 +713,9 @@ html[data-theme="dark"] .pipeline-item { border-color: var(--line-strong); backg
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="#studio">Studio</a>
+      <a href="#about">About</a>
       <a href="#games">Games</a>
-      <a href="#development">Development</a>
+      <a href="#community">Community</a>
       <a href="#feedback">Feedback</a>
       <a href="https://github.com/overengineeredgames-ctrl" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
